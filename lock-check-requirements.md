@@ -22,3 +22,13 @@ git push
 
 
 ---
+
+pip install pip-tools uv
+
+# Regenerate the backend lock, upgrading ONLY the otel trio (keeps all other pins)
+cd backend
+pip-compile --upgrade-package opentelemetry-api --upgrade-package opentelemetry-sdk --upgrade-package opentelemetry-semantic-conventions --output-file=requirements.lock.txt --strip-extras requirements.txt
+cd ..
+
+# Regenerate all 5 platform locks from requirements.txt (the new floors force the bump)
+node desktop/scripts/lock-env.mjs
